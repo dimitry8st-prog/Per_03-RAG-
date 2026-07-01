@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechBlog.ru — ИИ и будущее рынка труда</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f5f7;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        /* Верхний баннер со скидкой */
+        .promo-banner {
+            background: linear-gradient(90deg, #ff4e50, #f9d423);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .promo-banner a {
+            color: white;
+            text-decoration: underline;
+            margin-left: 8px;
+        }
+
+        /* Шапка */
+        header {
+            background: #1a1a2e;
+            color: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #f9d423;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #f9d423;
+        }
+
+        .lang-switch {
+            background: transparent;
+            border: 1px solid #f9d423;
+            color: #f9d423;
+            padding: 5px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Основной контейнер */
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        /* Статья */
+        article {
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        article h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #1a1a2e;
+            line-height: 1.3;
+        }
+
+        article p {
+            font-size: 17px;
+            margin-bottom: 18px;
+            color: #444;
+            text-align: justify;
+        }
+
+        article .highlight {
+            background: #fff8e1;
+            border-left: 4px solid #f9d423;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        /* Кнопки "Поделиться" */
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: transform 0.2s;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .vk { background: #4a76a8; }
+        .tg { background: #0088cc; }
+        .ok { background: #ee8208; }
+        .copy { background: #555; }
+
+        /* Теги */
+        .tags {
+            margin-top: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eef;
+            color: #1a1a2e;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin: 3px;
+        }
+
+        /* Боковая панель */
+        aside {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .ad-block {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .ad-block h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .ad-block p {
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .ad-block button {
+            background: #f9d423;
+            color: #1a1a2e;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .info-block {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .info-block h4 {
+            margin-bottom: 12px;
+            color: #1a1a2e;
+        }
+
+        .info-block ul {
+            list-style: none;
+        }
+
+        .info-block li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        /* Футер */
+        footer {
+            background: #1a1a2e;
+            color: #aaa;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #f9d423;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            article h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Верхний баннер -->
+    <div class="promo-banner">
+        🔥 СКИДКА 30% НА ВСЕ КУРСЫ ДО 5 ИЮЛЯ! <a href="#">УСПЕЙ КУПИТЬ →</a>
+    </div>
+
+    <!-- Шапка -->
+    <header>
+        <div class="logo">TechBlog.ru</div>
+        <nav>
+            <ul>
+                <li><a href="#">Главная</a></li>
+                <li><a href="#">О нас</a></li>
+                <li><a href="#">Услуги</a></li>
+                <li><a href="#">Блог</a></li>
+                <li><a href="#">Контакты</a></li>
+            </ul>
+        </nav>
+        <button class="lang-switch">RU / EN</button>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <!-- Статья -->
+        <article>
+            <h1>Искусственный интеллект меняет рынок труда быстрее, чем мы успеваем переучиться</h1>
+            
+            <p>Искусственный интеллект меняет рынок труда быстрее, чем большинство специалистов успевают переучиться. По данным McKinsey, к 2030 году около 30% рабочих задач будут автоматизированы. Это касается не только рутинных операций, но и аналитики, юриспруденции и медицины.</p>
+
+            <div class="highlight">
+                «К 2030 году около 30% рабочих задач будут автоматизированы» — McKinsey
+            </div>
+
+            <p>Эксперты утверждают, что в ближайшие 5 лет наиболее востребованными станут специалисты, умеющие работать в связке с ИИ-инструментами. Те, кто игнорирует эти изменения, рискуют оказаться за бортом рынка.</p>
+
+            <p>Что делать уже сегодня? Осваивать новые навыки, следить за трендами и не бояться экспериментировать. Будущее принадлежит тем, кто умеет адаптироваться.</p>
+
+            <!-- Поделиться -->
+            <div class="share-buttons">
+                <a href="#" class="share-btn vk">📘 VK</a>
+                <a href="#" class="share-btn tg">✈️ TG</a>
+                <a href="#" class="share-btn ok">🟠 OK</a>
+                <a href="#" class="share-btn copy">🔗 Скопировать ссылку</a>
+            </div>
+
+            <!-- Теги -->
+            <div class="tags">
+                <span class="tag">#ИИ</span>
+                <span class="tag">#автоматизация</span>
+                <span class="tag">#будущее</span>
+                <span class="tag">#рынок_труда</span>
+            </div>
+        </article>
+
+        <!-- Боковая панель -->
+        <aside>
+            <div class="ad-block">
+                <h3>📢 Курс по нейросетям</h3>
+                <p>Старт 1 июля! Научись использовать ИИ в работе за 4 недели.</p>
+                <button>Записаться</button>
+            </div>
+
+            <div class="info-block">
+                <h4>📌 Популярное</h4>
+                <ul>
+                    <li>Как ChatGPT заменит копирайтеров</li>
+                    <li>Топ-10 нейросетей для работы</li>
+                    <li>Python для анализа данных</li>
+                    <li>Автоматизация рутины с помощью ИИ</li>
+                </ul>
+            </div>
+
+            <div class="info-block">
+                <h4>📧 Подписка</h4>
+                <p style="font-size:14px; margin-bottom:10px;">Получай лучшие статьи на почту</p>
+                <input type="email" placeholder="твой@email.ru" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:5px; margin-bottom:8px;">
+                <button style="width:100%; background:#1a1a2e; color:white; border:none; padding:10px; border-radius:5px; cursor:pointer;">Подписаться</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        © 2025 TechBlog.ru | 
+        <a href="#">Политика конфиденциальности</a> | 
+        <a href="#">Реклама</a>
+    </footer>
+
+</body>
+</html>
